@@ -9,11 +9,11 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg: #0d0d0f;
-    --surface: #16161a;
-    --border: #2a2a32;
+    --bg: #0b0b0e;
+    --surface: #13131a;
+    --border: #22222e;
     --text: #e8e6f0;
-    --muted: #6e6c80;
+    --muted: #5e5c78;
     --mono: 'Space Mono', monospace;
     --sans: 'DM Sans', sans-serif;
   }
@@ -24,72 +24,61 @@
     font-family: var(--sans);
     min-height: 100vh;
     padding: 48px 32px;
+    overflow-x: hidden;
   }
 
-  .page {
-    max-width: 900px;
-    margin: 0 auto;
-  }
+  .page { max-width: 940px; margin: 0 auto; }
 
+  /* HEADER */
   header {
-    margin-bottom: 56px;
-    border-left: 3px solid #7c6fcd;
-    padding-left: 20px;
+    margin-bottom: 52px;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.6s ease forwards;
   }
-
-  header .eyebrow {
+  .eyebrow {
     font-family: var(--mono);
     font-size: 11px;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.18em;
     color: #7c6fcd;
     text-transform: uppercase;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
-
   header h1 {
     font-family: var(--mono);
-    font-size: 32px;
+    font-size: 34px;
     font-weight: 700;
-    color: var(--text);
     line-height: 1.1;
   }
+  header p { font-size: 15px; color: var(--muted); margin-top: 10px; font-weight: 300; }
 
-  header p {
-    font-size: 15px;
-    color: var(--muted);
-    margin-top: 10px;
-    font-weight: 300;
-  }
-
+  /* GRID */
   .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: 14px;
   }
 
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px;
+    border-radius: 18px;
+    padding: 22px;
     position: relative;
     overflow: hidden;
-    transition: border-color 0.2s, transform 0.2s;
+    opacity: 0;
+    transform: translateY(20px);
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.25s;
   }
-
-  .card:hover {
-    border-color: #3a3a4a;
-    transform: translateY(-2px);
-  }
-
+  .card:hover { border-color: #333348; transform: translateY(-3px) !important; }
   .card::before {
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 2px;
-    border-radius: 16px 16px 0 0;
+    border-radius: 18px 18px 0 0;
   }
-
   .card.m::before { background: #5b8dee; }
   .card.l::before { background: #4ecb8c; }
   .card.v::before { background: #e06b75; }
@@ -99,13 +88,12 @@
 
   .letter-badge {
     font-family: var(--mono);
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 700;
     line-height: 1;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     display: block;
   }
-
   .card.m .letter-badge { color: #5b8dee; }
   .card.l .letter-badge { color: #4ecb8c; }
   .card.v .letter-badge { color: #e06b75; }
@@ -113,128 +101,224 @@
   .card.c .letter-badge { color: #b07fe0; }
   .card.z .letter-badge { color: #e06b9b; }
 
-  .card-title {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text);
-    margin-bottom: 6px;
-  }
-
-  .card-desc {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.6;
-    font-weight: 300;
-    margin-bottom: 16px;
-  }
+  .card-title { font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+  .card-desc { font-size: 12px; color: var(--muted); line-height: 1.6; font-weight: 300; margin-bottom: 14px; }
 
   .preview-box {
-    background: #0d0d0f;
+    background: #0b0b0e;
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 16px;
+    padding: 12px;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
+    height: 76px;
   }
 
   .code-tag {
     font-family: var(--mono);
     font-size: 11px;
     color: #a09ec0;
-    background: #0d0d0f;
+    background: #0b0b0e;
     border: 1px solid var(--border);
     border-radius: 6px;
-    padding: 8px 12px;
+    padding: 8px 10px;
     display: block;
     line-height: 1.7;
   }
+  .card.m .hl { color: #5b8dee; font-weight: 700; }
+  .card.l .hl { color: #4ecb8c; font-weight: 700; }
+  .card.v .hl { color: #e06b75; font-weight: 700; }
+  .card.h .hl { color: #e5a44e; font-weight: 700; }
+  .card.c .hl { color: #b07fe0; font-weight: 700; }
+  .card.z .hl { color: #e06b9b; font-weight: 700; }
 
-  .code-tag .highlight {
-    font-weight: 700;
-  }
+  .needs { font-size: 11px; font-family: var(--mono); color: var(--muted); margin-top: 9px; display: flex; align-items: center; gap: 6px; }
+  .needs-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
 
-  .card.m .highlight { color: #5b8dee; }
-  .card.l .highlight { color: #4ecb8c; }
-  .card.v .highlight { color: #e06b75; }
-  .card.h .highlight { color: #e5a44e; }
-  .card.c .highlight { color: #b07fe0; }
-  .card.z .highlight { color: #e06b9b; }
-
-  .needs {
-    font-size: 11px;
-    font-family: var(--mono);
-    color: var(--muted);
-    margin-top: 10px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .needs-dot {
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: var(--muted);
-    flex-shrink: 0;
-  }
-
+  /* BOTTOM DEMO */
   .bottom-demo {
-    margin-top: 24px;
+    margin-top: 20px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 32px;
+    border-radius: 18px;
+    padding: 30px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.9s forwards;
   }
-
   .bottom-demo h2 {
     font-family: var(--mono);
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--muted);
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
   }
-
-  .demo-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 32px;
-  }
-
-  .demo-svg {
-    flex-shrink: 0;
-  }
-
-  .demo-breakdown {
-    flex: 1;
-  }
-
+  .demo-row { display: flex; align-items: flex-start; gap: 36px; }
+  .demo-breakdown { flex: 1; }
   .demo-line {
     display: flex;
     align-items: baseline;
-    gap: 10px;
-    padding: 7px 0;
+    gap: 12px;
+    padding: 8px 0;
     border-bottom: 1px solid var(--border);
     font-size: 13px;
+    opacity: 0;
   }
-
   .demo-line:last-child { border-bottom: none; }
+  .demo-cmd { font-family: var(--mono); font-weight: 700; font-size: 12px; min-width: 140px; flex-shrink: 0; }
+  .demo-explain { color: var(--muted); font-weight: 300; line-height: 1.5; font-size: 13px; }
 
-  .demo-cmd {
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: 13px;
-    min-width: 120px;
-    flex-shrink: 0;
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drawLine {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { r: 4; opacity: 1; }
+    50% { r: 6; opacity: 0.6; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes dashMove {
+    to { stroke-dashoffset: -20; }
   }
 
-  .demo-explain {
-    color: var(--muted);
-    font-weight: 300;
-    line-height: 1.5;
+  /* M card: dot travels */
+  .m-dot-travel {
+    animation: mDotMove 2.2s ease-in-out infinite;
   }
+  @keyframes mDotMove {
+    0%   { cx: 12; cy: 50; }
+    40%  { cx: 12; cy: 50; }
+    80%  { cx: 68; cy: 10; }
+    100% { cx: 68; cy: 10; }
+  }
+  .m-dash {
+    stroke-dasharray: 4 3;
+    animation: dashMove 1s linear infinite;
+  }
+
+  /* L card: line draws */
+  .l-line {
+    stroke-dasharray: 80;
+    stroke-dashoffset: 80;
+    animation: drawLine 1.2s ease forwards infinite;
+    animation-delay: 0.3s;
+  }
+  @keyframes lLoop {
+    0%   { stroke-dashoffset: 80; }
+    60%  { stroke-dashoffset: 0; }
+    80%  { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 80; }
+  }
+  .l-line { animation: lLoop 2.5s ease infinite; }
+
+  /* V card: vertical bounce */
+  .v-line {
+    animation: vDraw 2s ease-in-out infinite;
+  }
+  @keyframes vDraw {
+    0%   { y2: 52; }
+    60%  { y2: 8; }
+    80%  { y2: 8; }
+    100% { y2: 52; }
+  }
+  .v-dot-end {
+    animation: vDotMove 2s ease-in-out infinite;
+  }
+  @keyframes vDotMove {
+    0%   { cy: 52; opacity: 0; }
+    10%  { opacity: 1; }
+    60%  { cy: 8; }
+    80%  { cy: 8; }
+    100% { cy: 52; }
+  }
+
+  /* H card: horizontal sweep */
+  .h-line {
+    stroke-dasharray: 70;
+    animation: hLoop 2.5s ease infinite;
+  }
+  @keyframes hLoop {
+    0%   { stroke-dashoffset: 70; }
+    60%  { stroke-dashoffset: 0; }
+    80%  { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 70; }
+  }
+  .h-dot-end {
+    animation: hDotMove 2.5s ease infinite;
+  }
+  @keyframes hDotMove {
+    0%   { cx: 8; }
+    60%  { cx: 72; }
+    80%  { cx: 72; }
+    100% { cx: 8; }
+  }
+
+  /* C card: curve draws */
+  .c-path {
+    stroke-dasharray: 200;
+    animation: cLoop 3s ease infinite;
+  }
+  @keyframes cLoop {
+    0%   { stroke-dashoffset: 200; }
+    60%  { stroke-dashoffset: 0; }
+    80%  { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 200; }
+  }
+
+  /* Z card: triangle draws and fills */
+  .z-path {
+    stroke-dasharray: 200;
+    animation: zLoop 3s ease infinite;
+  }
+  .z-fill {
+    animation: zFillLoop 3s ease infinite;
+  }
+  @keyframes zLoop {
+    0%   { stroke-dashoffset: 200; }
+    70%  { stroke-dashoffset: 0; }
+    85%  { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 200; }
+  }
+  @keyframes zFillLoop {
+    0%   { fill-opacity: 0; }
+    70%  { fill-opacity: 0; }
+    85%  { fill-opacity: 0.15; }
+    100% { fill-opacity: 0; }
+  }
+
+  /* Demo SVG draw animation */
+  .demo-top-path {
+    stroke-dasharray: 120;
+    stroke-dashoffset: 120;
+  }
+  .demo-base-line {
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+  }
+  .demo-bottom-path {
+    stroke-dasharray: 120;
+    stroke-dashoffset: 120;
+  }
+
+  .demo-line.active { opacity: 1; transition: opacity 0.3s; }
 </style>
 </head>
 <body>
@@ -249,153 +333,173 @@
   <div class="grid">
 
     <!-- M -->
-    <div class="card m">
+    <div class="card m" style="animation: fadeUp 0.5s ease 0.1s forwards;">
       <span class="letter-badge">M</span>
       <div class="card-title">Move To</div>
-      <div class="card-desc">Picks up the pen. Jumps to a new spot without drawing anything.</div>
+      <div class="card-desc">Picks up the pen and jumps to a new spot. Draws nothing.</div>
       <div class="preview-box">
-        <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
-          <circle cx="15" cy="45" r="4" fill="#5b8dee" opacity="0.3"/>
-          <line x1="15" y1="45" x2="65" y2="15" stroke="#5b8dee" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>
-          <circle cx="65" cy="15" r="4" fill="#5b8dee"/>
-          <text x="15" y="58" font-family="Space Mono" font-size="9" fill="#5b8dee" opacity="0.6">start</text>
-          <text x="52" y="12" font-family="Space Mono" font-size="9" fill="#5b8dee">end</text>
+        <svg width="80" height="52" viewBox="0 0 80 60" fill="none">
+          <line x1="12" y1="50" x2="68" y2="10" stroke="#5b8dee" stroke-width="1" opacity="0.2" class="m-dash"/>
+          <circle cx="12" cy="50" r="4" fill="#5b8dee" opacity="0.3"/>
+          <circle r="4" fill="#5b8dee" class="m-dot-travel"/>
         </svg>
       </div>
-      <code class="code-tag"><span class="highlight">M</span> x y<br><span class="highlight">M</span> 4 13.5</code>
+      <code class="code-tag"><span class="hl">M</span> x y &nbsp;→ &nbsp;<span class="hl">M</span> 4 13.5</code>
       <div class="needs"><span class="needs-dot"></span> needs: x and y</div>
     </div>
 
     <!-- L -->
-    <div class="card l">
+    <div class="card l" style="animation: fadeUp 0.5s ease 0.2s forwards;">
       <span class="letter-badge">L</span>
       <div class="card-title">Line To</div>
-      <div class="card-desc">Draws a straight line from where you are to a new point.</div>
+      <div class="card-desc">Draws a straight line to a new point.</div>
       <div class="preview-box">
-        <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
-          <line x1="10" y1="50" x2="70" y2="10" stroke="#4ecb8c" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="10" cy="50" r="4" fill="#4ecb8c" opacity="0.35"/>
+        <svg width="80" height="52" viewBox="0 0 80 60" fill="none">
+          <line x1="10" y1="50" x2="70" y2="10" stroke="#4ecb8c" stroke-width="2" stroke-linecap="round" class="l-line"/>
+          <circle cx="10" cy="50" r="4" fill="#4ecb8c" opacity="0.3"/>
           <circle cx="70" cy="10" r="4" fill="#4ecb8c"/>
         </svg>
       </div>
-      <code class="code-tag"><span class="highlight">L</span> x y<br><span class="highlight">L</span> 20 5</code>
+      <code class="code-tag"><span class="hl">L</span> x y &nbsp;→ &nbsp;<span class="hl">L</span> 20 5</code>
       <div class="needs"><span class="needs-dot"></span> needs: x and y</div>
     </div>
 
     <!-- V -->
-    <div class="card v">
+    <div class="card v" style="animation: fadeUp 0.5s ease 0.3s forwards;">
       <span class="letter-badge">V</span>
       <div class="card-title">Vertical Line</div>
-      <div class="card-desc">Draws straight up or down. Only one number needed — the destination y.</div>
+      <div class="card-desc">Draws straight up or down. Only needs one number.</div>
       <div class="preview-box">
-        <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
-          <line x1="40" y1="52" x2="40" y2="8" stroke="#e06b75" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="40" cy="52" r="4" fill="#e06b75" opacity="0.35"/>
-          <circle cx="40" cy="8" r="4" fill="#e06b75"/>
-          <text x="46" y="30" font-family="Space Mono" font-size="9" fill="#e06b75" opacity="0.7">y only</text>
+        <svg width="80" height="52" viewBox="0 0 80 60" fill="none">
+          <line x1="40" y1="52" x2="40" class="v-line" stroke="#e06b75" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="40" cy="52" r="4" fill="#e06b75" opacity="0.3"/>
+          <circle cx="40" r="4" fill="#e06b75" class="v-dot-end"/>
+          <text x="48" y="32" font-family="Space Mono" font-size="9" fill="#e06b75" opacity="0.5">y only</text>
         </svg>
       </div>
-      <code class="code-tag"><span class="highlight">V</span> y<br><span class="highlight">V</span> 6.8</code>
+      <code class="code-tag"><span class="hl">V</span> y &nbsp;→ &nbsp;<span class="hl">V</span> 6.8</code>
       <div class="needs"><span class="needs-dot"></span> needs: y only</div>
     </div>
 
     <!-- H -->
-    <div class="card h">
+    <div class="card h" style="animation: fadeUp 0.5s ease 0.4s forwards;">
       <span class="letter-badge">H</span>
       <div class="card-title">Horizontal Line</div>
-      <div class="card-desc">Draws straight left or right. Only one number needed — the destination x.</div>
+      <div class="card-desc">Draws straight left or right. Only needs one number.</div>
       <div class="preview-box">
-        <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
-          <line x1="8" y1="30" x2="72" y2="30" stroke="#e5a44e" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="8" cy="30" r="4" fill="#e5a44e" opacity="0.35"/>
-          <circle cx="72" cy="30" r="4" fill="#e5a44e"/>
-          <text x="30" y="46" font-family="Space Mono" font-size="9" fill="#e5a44e" opacity="0.7">x only</text>
+        <svg width="80" height="52" viewBox="0 0 80 60" fill="none">
+          <line x1="8" y1="30" x2="72" y2="30" stroke="#e5a44e" stroke-width="2" stroke-linecap="round" class="h-line"/>
+          <circle cx="8" cy="30" r="4" fill="#e5a44e" opacity="0.3"/>
+          <circle cy="30" r="4" fill="#e5a44e" class="h-dot-end"/>
+          <text x="28" y="48" font-family="Space Mono" font-size="9" fill="#e5a44e" opacity="0.5">x only</text>
         </svg>
       </div>
-      <code class="code-tag"><span class="highlight">H</span> x<br><span class="highlight">H</span> 18.2</code>
+      <code class="code-tag"><span class="hl">H</span> x &nbsp;→ &nbsp;<span class="hl">H</span> 18.2</code>
       <div class="needs"><span class="needs-dot"></span> needs: x only</div>
     </div>
 
     <!-- C -->
-    <div class="card c">
+    <div class="card c" style="animation: fadeUp 0.5s ease 0.5s forwards;">
       <span class="letter-badge">C</span>
       <div class="card-title">Cubic Curve</div>
-      <div class="card-desc">Draws a smooth curve. Give it 2 control points that "pull" the line, then the end point.</div>
+      <div class="card-desc">Smooth curve with 2 control points that pull the line, then an end point.</div>
       <div class="preview-box">
-        <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
-          <path d="M10 52 C10 10 70 10 70 52" stroke="#b07fe0" stroke-width="2" stroke-linecap="round" fill="none"/>
-          <line x1="10" y1="52" x2="10" y2="10" stroke="#b07fe0" stroke-width="1" stroke-dasharray="2 2" opacity="0.3"/>
-          <line x1="70" y1="52" x2="70" y2="10" stroke="#b07fe0" stroke-width="1" stroke-dasharray="2 2" opacity="0.3"/>
-          <circle cx="10" cy="10" r="3" fill="#b07fe0" opacity="0.4"/>
-          <circle cx="70" cy="10" r="3" fill="#b07fe0" opacity="0.4"/>
-          <circle cx="10" cy="52" r="4" fill="#b07fe0" opacity="0.35"/>
-          <circle cx="70" cy="52" r="4" fill="#b07fe0"/>
+        <svg width="80" height="52" viewBox="0 0 80 60" fill="none">
+          <line x1="10" y1="50" x2="10" y2="10" stroke="#b07fe0" stroke-width="1" stroke-dasharray="2 2" opacity="0.25"/>
+          <line x1="70" y1="50" x2="70" y2="10" stroke="#b07fe0" stroke-width="1" stroke-dasharray="2 2" opacity="0.25"/>
+          <circle cx="10" cy="10" r="3" fill="#b07fe0" opacity="0.35"/>
+          <circle cx="70" cy="10" r="3" fill="#b07fe0" opacity="0.35"/>
+          <path d="M10 50 C10 10 70 10 70 50" stroke="#b07fe0" stroke-width="2" stroke-linecap="round" fill="none" class="c-path"/>
+          <circle cx="10" cy="50" r="4" fill="#b07fe0" opacity="0.3"/>
+          <circle cx="70" cy="50" r="4" fill="#b07fe0"/>
         </svg>
       </div>
-      <code class="code-tag"><span class="highlight">C</span> cx1 cy1  cx2 cy2  x y<br><span class="highlight">C</span> 4 5.8  4.8 5  5.8 5</code>
+      <code class="code-tag"><span class="hl">C</span> cx1 cy1  cx2 cy2  x y</code>
       <div class="needs"><span class="needs-dot"></span> needs: 6 numbers (3 pairs)</div>
     </div>
 
     <!-- Z -->
-    <div class="card z">
+    <div class="card z" style="animation: fadeUp 0.5s ease 0.6s forwards;">
       <span class="letter-badge">Z</span>
       <div class="card-title">Close Path</div>
-      <div class="card-desc">Draws a line back to where you started, closing the shape. No numbers needed.</div>
+      <div class="card-desc">Lines back to the start, closing and filling the shape.</div>
       <div class="preview-box">
-        <svg width="80" height="60" viewBox="0 0 80 60" fill="none">
-          <path d="M40 8 L68 50 L12 50 Z" stroke="#e06b9b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#e06b9b" fill-opacity="0.1"/>
+        <svg width="80" height="52" viewBox="0 0 80 60" fill="none">
+          <path d="M40 8 L68 50 L12 50 Z" stroke="#e06b9b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#e06b9b" class="z-path z-fill"/>
           <circle cx="40" cy="8" r="4" fill="#e06b9b"/>
           <circle cx="68" cy="50" r="3" fill="#e06b9b" opacity="0.5"/>
           <circle cx="12" cy="50" r="3" fill="#e06b9b" opacity="0.5"/>
         </svg>
       </div>
-      <code class="code-tag"><span class="highlight">Z</span><br>no numbers needed</code>
+      <code class="code-tag"><span class="hl">Z</span> &nbsp;→ no numbers needed</code>
       <div class="needs"><span class="needs-dot"></span> needs: nothing</div>
     </div>
 
   </div>
 
   <!-- Bottom demo -->
-  <div class="bottom-demo">
-    <h2>// real example — the monitor icon top</h2>
+  <div class="bottom-demo" id="demoBox">
+    <h2>// real example — the monitor icon broken down</h2>
     <div class="demo-row">
-      <div class="demo-svg">
-        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="2" width="20" height="20" rx="3" fill="#16161a"/>
-          <path d="M4 13.5V6.8C4 5.80589 4.80589 5 5.8 5H18.2C19.1941 5 20 5.80589 20 6.8V13.5" stroke="#7c6fcd" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M7 20H17" stroke="#4ecb8c" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M7 20C6.44772 20 6 19.5523 6 19V15C6 14.4477 6.44772 14 7 14H17C17.5523 14 18 14.4477 18 15V19C18 19.5523 17.5523 20 17 20H7Z" stroke="#e5a44e" stroke-width="1.5"/>
+      <div>
+        <svg id="demoSvg" width="130" height="130" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="22" height="22" rx="4" fill="#13131a" stroke="#22222e" stroke-width="0.5"/>
+          <path id="dp1" class="demo-top-path" d="M4 13.5V6.8C4 5.80589 4.80589 5 5.8 5H18.2C19.1941 5 20 5.80589 20 6.8V13.5" stroke="#7c6fcd" stroke-width="1.3" stroke-linecap="round"/>
+          <line id="dp2" class="demo-base-line" x1="7" y1="20" x2="17" y2="20" stroke="#4ecb8c" stroke-width="1.3" stroke-linecap="round"/>
+          <path id="dp3" class="demo-bottom-path" d="M7 20C6.44772 20 6 19.5523 6 19V15C6 14.4477 6.44772 14 7 14H17C17.5523 14 18 14.4477 18 15V19C18 19.5523 17.5523 20 17 20H7Z" stroke="#e5a44e" stroke-width="1.3"/>
         </svg>
       </div>
-      <div class="demo-breakdown">
-        <div class="demo-line">
-          <span class="demo-cmd" style="color:#5b8dee">M 4 13.5</span>
-          <span class="demo-explain">Start at bottom-left of the screen area</span>
-        </div>
-        <div class="demo-line">
-          <span class="demo-cmd" style="color:#e06b75">V 6.8</span>
-          <span class="demo-explain">Go straight up to y=6.8</span>
-        </div>
-        <div class="demo-line">
-          <span class="demo-cmd" style="color:#b07fe0">C 4 5.8 4.8 5 5.8 5</span>
-          <span class="demo-explain">Curve to round the top-left corner</span>
-        </div>
-        <div class="demo-line">
-          <span class="demo-cmd" style="color:#e5a44e">H 18.2</span>
-          <span class="demo-explain">Go straight across the top</span>
-        </div>
-        <div class="demo-line">
-          <span class="demo-cmd" style="color:#b07fe0">C 19.19 5 20 5.8 20 6.8</span>
-          <span class="demo-explain">Curve to round the top-right corner</span>
-        </div>
-        <div class="demo-line">
-          <span class="demo-cmd" style="color:#e06b75">V 13.5</span>
-          <span class="demo-explain">Go straight back down</span>
-        </div>
+      <div class="demo-breakdown" id="demoBreakdown">
+        <div class="demo-line" id="dl0"><span class="demo-cmd" style="color:#5b8dee">M 4 13.5</span><span class="demo-explain">Start bottom-left of the screen</span></div>
+        <div class="demo-line" id="dl1"><span class="demo-cmd" style="color:#e06b75">V 6.8</span><span class="demo-explain">Go straight up to y=6.8</span></div>
+        <div class="demo-line" id="dl2"><span class="demo-cmd" style="color:#b07fe0">C 4 5.8 4.8 5 5.8 5</span><span class="demo-explain">Curve — round the top-left corner</span></div>
+        <div class="demo-line" id="dl3"><span class="demo-cmd" style="color:#e5a44e">H 18.2</span><span class="demo-explain">Go straight across the top</span></div>
+        <div class="demo-line" id="dl4"><span class="demo-cmd" style="color:#b07fe0">C 19.19 5 20 5.8 20 6.8</span><span class="demo-explain">Curve — round the top-right corner</span></div>
+        <div class="demo-line" id="dl5"><span class="demo-cmd" style="color:#e06b75">V 13.5</span><span class="demo-explain">Go straight back down</span></div>
       </div>
     </div>
   </div>
 
 </div>
+
+<script>
+  // Animate demo lines staggered
+  const lines = document.querySelectorAll('.demo-line');
+  lines.forEach((l, i) => {
+    setTimeout(() => { l.classList.add('active'); }, 1000 + i * 200);
+  });
+
+  // Animate the demo SVG paths drawing in sequence
+  function animateDemoSVG() {
+    const p1 = document.getElementById('dp1');
+    const p2 = document.getElementById('dp2');
+    const p3 = document.getElementById('dp3');
+
+    // Reset
+    p1.style.strokeDashoffset = '120';
+    p2.style.strokeDashoffset = '50';
+    p3.style.strokeDashoffset = '120';
+    p1.style.transition = 'none';
+    p2.style.transition = 'none';
+    p3.style.transition = 'none';
+
+    setTimeout(() => {
+      p1.style.transition = 'stroke-dashoffset 1.2s ease';
+      p1.style.strokeDashoffset = '0';
+    }, 400);
+    setTimeout(() => {
+      p2.style.transition = 'stroke-dashoffset 0.8s ease';
+      p2.style.strokeDashoffset = '0';
+    }, 1700);
+    setTimeout(() => {
+      p3.style.transition = 'stroke-dashoffset 1.2s ease';
+      p3.style.strokeDashoffset = '0';
+    }, 2600);
+  }
+
+  // Run on load and repeat
+  animateDemoSVG();
+  setInterval(animateDemoSVG, 5500);
+</script>
 </body>
 </html>
